@@ -3,12 +3,15 @@ export function init(contentWrapper) {
 
 	//create header div for the top of page with class of header
 	const header = document.createElement("div");
-	header.setAttribute("class", "header box-borders");
+	header.setAttribute("class", "header");
 
 	contentWrapper.appendChild(header);
 
 	// //add wave bkgrd image to header div
-	header.style.backgroundImage = "url('assets/images/bg_logo.png')";
+	header.style.backgroundImage = `url("${new URL(
+		"../../assets/images/bg_logo.png",
+		import.meta.url
+	)}")`;
 	// header.style.backgroundImage = "url('assets/images/waves.svg')";
 
 	//create contactLinksDiv(LEFT) and playBtmDiv(RIGHT) and add to the header btm div
@@ -52,7 +55,10 @@ export function init(contentWrapper) {
 
 	//create initial logo image with class of logo
 	const initial_logo = document.createElement("img");
-	initial_logo.src = "assets/images/initial.svg";
+	initial_logo.src = new URL(
+		"../../assets/images/initial.svg",
+		import.meta.url
+	).href;
 	// initial_logo.src = "assets/images/waves.svg";
 	initialLink.setAttribute("class", "logo");
 	initialLink.setAttribute("alt", "initial logo");
@@ -62,9 +68,6 @@ export function init(contentWrapper) {
 
 	//add the LinkedIn logo image to the LinkedIn link
 	linkedin_link.append(linkedin_logo);
-
-	//add the initial logo image to the initial link
-	initial_link.append(initial_logo);
 
 	// add LinkedIn and gitHub logos to the contactLinks div(left side of header btm)
 	contactLinksDiv.append(gitlink, linkedin_link, initialLink);
