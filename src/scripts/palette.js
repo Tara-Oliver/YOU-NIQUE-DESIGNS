@@ -1,5 +1,5 @@
 export let changes = [];
-export function init(contentWrapper, changes) {
+export function init(contentWrapper) {
 	// const container = window.appContainer;
 	//add palette to page
 	const palette = document.createElement("div");
@@ -33,11 +33,10 @@ export function init(contentWrapper, changes) {
 	pickedColors.setAttribute("class", "pickedColors");
 	palette.append(pickedColors);
 
-	let currentColor;
+	let currentColor = colorPicker.value;
 	colorPicker.onchange = function () {
 		currentColor = colorPicker.value;
-		let i = 0;
-		let previousColor = document.createElement("div");
+		const previousColor = document.createElement("div");
 
 		previousColor.setAttribute("class", "prevColor");
 		previousColor.style.backgroundColor = currentColor;
@@ -52,21 +51,17 @@ export function init(contentWrapper, changes) {
 
 	const paths = document.querySelectorAll("path");
 
-	let orgColor = "#ffffff";
-
 	paths.forEach((path) => {
-		path.onclick = function (event) {
-			orgColor = event.target.style.fill;
-
+		path.addEventListener("click", (event) => {
+			const element = event.currentTarget;
 			const action = {
-				element: event.target,
-				previousColor: orgColor,
+				element,
+				previousColor: element.style.fill,
 			};
 
-			// console.log(changes);
-			event.target.style.fill = currentColor;
+			element.style.fill = currentColor;
 			changes.push(action);
-		};
+		});
 	});
 
 	// Use the container element for sidebar initialization

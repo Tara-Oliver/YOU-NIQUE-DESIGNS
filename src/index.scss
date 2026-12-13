@@ -133,8 +133,8 @@ body {
 	justify-content: space-between;
 	align-items: flex-end;
 
-	background-image: url("/assets/images/bitmap.png"),
-		url("/assets/images/waves.svg");
+	background-image:
+		url("/assets/images/bitmap.png"), url("/assets/images/waves.svg");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -292,23 +292,29 @@ path,
 
 .modal {
 	display: none;
-	position: absolute;
-	float: left;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, -50%);
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem;
+	background-color: rgba(0, 0, 0, 0.45);
+	font-family: "Josefin Sans", sans-serif;
 }
 
 .modal_content {
-	background-color: rgb(0, 0, 0);
-	opacity: 0.8;
+	background-color: rgba(0, 0, 0, 0.9);
 	margin: auto;
-	padding: 20px;
+	padding: 2rem;
 	border: 1px solid #888;
-	width: 80%;
-	// color: #f6f6f2;
+	border-radius: 1.6rem;
+	width: min(80%, 70rem);
+	max-height: 85vh;
 	color: #c2edce;
 	overflow: auto;
+	font-size: 1.6rem;
+	line-height: 1.5;
+	text-transform: none;
 }
 
 .close {

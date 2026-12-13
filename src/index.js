@@ -8,53 +8,6 @@ function initializeApp() {
 	container.appendChild(contentWrapper);
 	window.contentWrapper = contentWrapper;
 	// Import the dependencies and call the init functions
-	import("./scripts/header.js")
-		.then((headerModule) => {
-			headerModule.init(contentWrapper);
-			const howToPlayBtn = document.querySelector("#modalBtn");
-			// console.log(howToPlayBtn);
-			if (howToPlayBtn) {
-				howToPlayBtn.addEventListener("click", () => {
-					console.log("How to Play button clicked!");
-					modal.style.display = "block";
-					contentWrapper.style.filter = "blur(8px)";
-				});
-			} else {
-				console.error("Button #modalBtn not found in the DOM");
-			}
-		})
-		.catch((error) => {
-			console.error("Error importing header module:", error);
-		});
-
-	import("./scripts/sidebar.js")
-		.then((sidebarModule) => {
-			sidebarModule.init(contentWrapper);
-			const { pumpBtn, flatBtn, snkrBtn } = sidebarModule;
-			// Access and use the exported buttons as needed
-		})
-		.catch((error) => {
-			console.error("Error importing sidebar module:", error);
-		});
-
-	import("./scripts/design_area.js")
-		.then((designModule) => {
-			designModule.init(contentWrapper);
-			const { oopsBtn } = designModule;
-		})
-		.catch((error) => {
-			console.error("Error importing design module:", error);
-		});
-
-	import("./scripts/palette.js")
-		.then((paletteModule) => {
-			paletteModule.init(contentWrapper);
-			const { changes } = paletteModule;
-		})
-		.catch((error) => {
-			console.error("Error importing palette module:", error);
-		});
-
 	const modal = document.createElement("div");
 	modal.setAttribute("class", "modal");
 
@@ -68,20 +21,47 @@ function initializeApp() {
 	const closebtn = document.createElement("span");
 	closebtn.innerText = "X";
 	closebtn.setAttribute("class", "close");
-	closebtn.onclick = function () {
+	const closeModal = () => {
 		modal.style.display = "none";
-		contentWrapper.style.filter = "none";
+		contentWrapper.style.filter = "";
 	};
+	closebtn.addEventListener("click", closeModal);
 
 	modal_content.append(closebtn, instruct_txt);
 	modal.append(modal_content);
 	document.body.append(modal);
 
-	window.onclick = function (event) {
-		if (event.target == modal) {
-			modal.style.display = "none";
+	modal.addEventListener("click", (event) => {
+		if (event.target === modal) {
+			closeModal();
 		}
-	};
+	});
+
+	Promise.all([
+		import("./scripts/header.js"),
+		import("./scripts/sidebar.js"),
+		import("./scripts/design_area.js"),
+		import("./scripts/palette.js"),
+	])
+		.then(([headerModule, sidebarModule, designModule, paletteModule]) => {
+			headerModule.init(contentWrapper);
+			sidebarModule.init(contentWrapper);
+			designModule.init(contentWrapper);
+			paletteModule.init(contentWrapper);
+
+			const howToPlayBtn = document.querySelector("#modalBtn");
+			if (howToPlayBtn) {
+				howToPlayBtn.addEventListener("click", () => {
+					modal.style.display = "flex";
+					contentWrapper.style.filter = "blur(8px)";
+				});
+			} else {
+				console.error("Button #modalBtn not found in the DOM");
+			}
+		})
+		.catch((error) => {
+			console.error("Error initializing app modules:", error);
+		});
 }
 
 document.addEventListener("DOMContentLoaded", initializeApp);
